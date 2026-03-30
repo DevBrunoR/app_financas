@@ -1,0 +1,100 @@
+{
+  "theme": "LIGHT",
+  "archetype": "1 (Organic & Earthy / Trust & Calm)",
+  "rationale": "For a personal finance dashboard, trust and clarity are paramount. The Light theme provides a clean, clinical (but warm) environment for reading data. The user explicitly requested 'verde e ciano' (green and cyan). We adapt Archetype 1 by using an off-white/sage background, deep forest green for text and structure (providing high contrast), vibrant emerald green for positive financial indicators, and electric cyan for AI features, CTAs, and accents.",
+  "colors": {
+    "background": "#F6F9F8",
+    "foreground": "#022C22",
+    "primary": {
+      "DEFAULT": "#10B981",
+      "foreground": "#FFFFFF",
+      "hover": "#059669"
+    },
+    "secondary": {
+      "DEFAULT": "#06B6D4",
+      "foreground": "#FFFFFF",
+      "hover": "#0891B2"
+    },
+    "muted": {
+      "DEFAULT": "#E2E8F0",
+      "foreground": "#475569"
+    },
+    "accent": {
+      "DEFAULT": "#06B6D4",
+      "foreground": "#FFFFFF"
+    },
+    "card": {
+      "DEFAULT": "#FFFFFF",
+      "foreground": "#022C22",
+      "border": "#E5E7EB"
+    },
+    "destructive": {
+      "DEFAULT": "#EF4444",
+      "foreground": "#FFFFFF"
+    },
+    "ai_glow": "#22D3EE"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-bold text-[#022C22]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-semibold text-[#022C22]",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold",
+      "body": "text-base leading-relaxed text-[#022C22]/80 font-medium",
+      "small_labels": "text-xs tracking-[0.2em] uppercase font-bold text-[#022C22]/60"
+    }
+  },
+  "spacing_and_layout": {
+    "generous_padding": true,
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "card_padding": "p-6 sm:p-8",
+    "section_spacing": "py-12 md:py-24"
+  },
+  "surfaces_and_borders": {
+    "cards": "bg-white rounded-2xl border border-gray-200 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-emerald-500/30 transition-all duration-300",
+    "header": "sticky top-0 z-50 bg-white/70 backdrop-blur-xl border-b border-gray-200/50 backdrop-saturate-150",
+    "ai_feature_card": "bg-gradient-to-br from-cyan-50 to-white rounded-2xl border border-cyan-200 relative overflow-hidden",
+    "inputs": "bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
+  },
+  "motion_and_interactions": {
+    "hover_state": "All interactive elements must have a distinct hover state. Buttons should slightly brighten or darken and lift. Text links must change color to cyan-600.",
+    "list_animations": "Staggered fade-in for transaction lists using framer-motion.",
+    "chart_animations": "Smooth drawing animations for line and bar charts (using recharts default animations)."
+  },
+  "components": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Clean, line-based icons. Use cyan color for AI or insight-related icons (e.g., Sparkles, Lightbulb)."
+    },
+    "buttons": {
+      "primary": "bg-emerald-500 text-white hover:bg-emerald-600 rounded-xl px-6 py-3 font-semibold transition-all",
+      "secondary": "bg-cyan-500 text-white hover:bg-cyan-600 rounded-xl px-6 py-3 font-semibold transition-all",
+      "outline": "border-2 border-gray-200 text-gray-700 hover:border-emerald-500 hover:text-emerald-700 rounded-xl px-6 py-3 font-semibold transition-all"
+    },
+    "charts": "Use shadcn/ui charts (recharts wrapper). Style lines with cyan (#06B6D4) and emerald (#10B981) to show income vs expenses. Ensure grid lines are very faint (gray-100).",
+    "forms": "Use shadcn/ui Select, Input, and Form for 'Adicionar Despesas'. Ensure date pickers use Shadcn Calendar."
+  },
+  "media": {
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1761645502918-d0113463c664?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdyZWVuJTIwY3lhbiUyMGdyYWRpZW50JTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzQ5MDY5NjZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract gradient of blue, green, and white light to be used at 10-15% opacity behind the main dashboard header or AI insights section."
+      },
+      "empty_state_illustration": {
+        "url": "https://images.unsplash.com/photo-1580508174046-170816f65662?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwcGlnZ3klMjBiYW5rJTIwZmluYW5jZSUyMHNhdmluZ3N8ZW58MHx8fHwxNzc0OTA2OTg4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Minimalist piggy bank photo, useful for 'No expenses yet' empty states or savings goals placeholder."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use standard Tailwind CSS configuration but inject the exact colors provided in this JSON.",
+    "Implement 'Adicionar Despesas' via a floating Shadcn Dialog/Modal with customized spacing (p-6).",
+    "Implement 'Dashboard de Resumo Financeiro' using the Mode B Control Room Grid (col-span-1 for summary metric cards, col-span-2/3 for the main Recharts area, col-span-1 for recent transactions).",
+    "For the 'Categorização Automática com IA', add a visual flair (like a small cyan 'Sparkle' icon from lucide-react and a subtle cyan text color) to auto-categorized tags.",
+    "For 'Dicas de Economia com IA', create a dedicated 'ai_feature_card' with the cyan gradient background and use the 'Sparkles' icon to denote AI. Use a typewriter effect or a staggered fade-in for the tip text.",
+    "Ensure all fonts are imported correctly in index.css or via Google Fonts (Outfit and Manrope).",
+    "Make sure the navigation bar is a sticky Glassmorphism header with a dark green logo and cyan CTA button.",
+    "Add data-testid attributes to all interactive elements."
+  ]
+}
